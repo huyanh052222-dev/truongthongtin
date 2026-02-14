@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Truong thong tin</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Orbitron:wght@400..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.8/css/intlTelInput.css"/>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.8/js/intlTelInput.min.js"></script>
+
+    <style>
+
+        :root {
+            --bd-left: rgb(104, 14, 207);
+            --bd-cl-active: rgb(31, 166, 239);
+            --bd-cl-inact: rgb(114, 114, 114);
+        }
+
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* Icon */
+        .icon {
+            display: block;
+            width: 15px;
+            height: 15px;
+            background-color: rgb(64, 64, 64);
+            mask-size: contain;
+            mask-repeat: no-repeat;
+        }
+
+        .user-icon {
+            mask-image: url(./user.svg);
+        }
+
+        .copy-icon {
+            mask-image: url(./copy-solid-full.svg);
+        }
+
+        body {
+            width: 100vw;
+            height: 100vh;
+            background-color: rgb(217, 243, 251);
+            padding-top: 30px;
+        }
+
+        .container {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+        }
+
+        .container .wrap {
+            width: 100%;
+            max-width: 780px;
+            box-sizing: border-box;
+            height: 800px;
+            padding: 20px;
+            background-color: rgb(242, 235, 235);
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .container .wrap .tab {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            align-items: flex-start;
+        }
+
+        .container .wrap .tab .name-tab {
+            padding-left: 10px;
+            font-size: 16px;
+            border-left: 3px solid var(--bd-left);
+        }
+
+        .wrap .left,
+        .wrap .right {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 20px;
+        }
+
+        .tab .name-tab {
+
+        }
+
+        .tab .wrap-tab {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .tab .wrap-tab .heading {
+            font-weight: 500;
+            font-size: 14px;
+        }
+
+        .tab .wrap-tab .content {
+            display: flex;
+            background-color: white;
+            box-sizing: border-box;
+            min-width: 320px;
+            max-width: 320px;
+            padding: 10px 15px;
+            gap: 10px;
+            border: 1px solid var(--bd-cl-inact);
+            border-radius: 5px;
+        }
+
+        input {
+            border: none;
+            outline: none;
+        }
+
+        textarea {
+            border: none;
+            outline: none;
+            width: 100%;
+            height: 140px;
+            font-size: 14px;
+            overflow-y: scroll;
+        }
+
+        .tab .wrap-tab .content:focus-within {
+            border-color: var(--bd-cl-active);
+        }
+
+        #date {
+            width: 100%;
+        }
+
+        #phone {
+            border: none;
+            outline: none;
+        }
+
+        .tag {
+            padding: 5px;
+            border-radius: 5px;
+            border: 1px solid rgb(118, 118, 118);
+            display: flex;
+            align-items: center;
+            gap: 3px;
+        }
+
+        .tag .avt {
+            border-radius: 50%;
+            width: 15px;
+            height: 15px;
+            text-align: center;
+            align-content: center;
+            font-size: 8px;
+            background-color: rgb(127, 127, 127);
+        }
+
+        .tag span {
+            font-size: 12px;
+            margin: 0 auto;
+        }
+
+        .multip-content {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .multip-content #tag-wrap {
+            display: -webkit-box;
+            display: -ms-flexbox;
+            display: flex;
+            -ms-flex-wrap: wrap;
+                flex-wrap: wrap;
+            gap: 5px;
+            -webkit-box-align: center;
+                -ms-flex-align: center;
+                    align-items: center;
+            overflow-y: scroll;
+            max-height: 60px;
+        }
+
+        .multip-content #tag-wrap::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .multip-content #tag-wrap::-webkit-scrollbar-thumb {
+            background-color: #888;
+            border-radius: 4px;
+        }
+
+        #multip {
+            font-size: 12px;
+        }
+
+        .content .icon-wrap .red-circle,
+        .content .icon-wrap .orange-circle {
+            width: 10px;
+            height: 10px;
+            display: block;
+            border-radius: 50%;
+        }
+
+        .red-circle {
+            background-color: red;
+        }
+
+        .orange-circle {
+            background-color: orange;
+        }
+
+        .icon-wrap {
+            display: flex;
+            align-items: center;
+            gap: 0;
+        }
+
+        .heading-http {
+            padding: 5px 8px;
+            background-color: #dddddd;
+            border-radius: 5px;
+            font-size: 14px;
+        }
+
+        .pass-icon {
+            mask-image: url(./lock-solid-full.svg);
+            text-align: center;
+            align-content: center;
+            padding: 2px;
+            margin-top: 6px;
+            border-radius: 50%;
+            background-color: #888;
+        }
+
+        .icon-hide {
+            mask-image: url(./eye-close-line.svg);
+        }
+        .active {
+            display: block;
+            width: 15px;
+            height: 15px;
+            background-color: rgb(64, 64, 64);
+            mask-size: contain;
+            mask-repeat: no-repeat;
+            mask-image: url(./eye-solid-full.svg);
+        }
+
+        .search-box {
+            display: flex ;
+            align-items: center;
+            background-color: white;
+            padding: 10px 15px;
+            border: 1px solid var(--bd-cl-inact);
+            flex-direction: row !important;
+            border-radius: 5px;
+            min-width: 290px;
+            max-width: 290px;
+        }
+        .search-box:focus-within {
+            border-color: var(--bd-cl-active);
+        }
+
+        .search-icon {
+            mask-image: url(./search-line.svg);
+        }
+
+        button {
+            width: 30px;
+            height: 30px;
+            border: none;
+            outline: none;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 50%;
+        }
+
+        .link-wrap {
+            gap: none;
+            justify-content: space-between;
+        }
+
+        .pass-box {
+            gap: none;
+            display: flex;
+            width: 100%;
+            justify-content: space-between;
+        }
+    </style>
+
+</head>
+<body>
+    <div class="container">
+        <div class="wrap">
+            <div class="left">
+
+                <div class="tab">
+                    <div class="name-tab">Text</div>
+                    <div class="wrap-tab">
+                        <div class="heading">Full name</div>
+                        <div class="content">
+                            <div class="icon user-icon"></div>
+                            <input type="text" placeholder="e.g John Doe">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab">
+                    <div class="name-tab">Calendar</div>
+                    <div class="wrap-tab">
+                        <div class="heading">Start date</div>
+                        <div class="content">
+                            <input type="date" id="date">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab">
+                    <div class="name-tab">Phone number</div>
+                    <div class="wrap-tab">
+                        <div class="heading">phone number</div>
+                        <div class="content">
+                            <select name="" id="phone">
+                                <option value="US">🇺🇸 +1</option>
+                                <option value="VN">🇻🇳 +84</option>
+                                <option value="RUS">🇷🇺 A</option>
+                                <option value="UK">🇬🇧 B</option>
+                                <option value="AU">🇦🇺 C</option>
+                            </select>
+                            <input type="tel" placeholder="111-222-3333">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab">
+                    <div class="name-tab">Multi-select</div>
+                    <div class="wrap-tab">
+                        <div class="heading">Users</div>
+                        <div class="content multip-content">
+                            <div id="tag-wrap">
+                                <div class="tag">
+                                    <div class="avt">J</div>
+                                    <span>john@email.com</span>
+                                </div>
+                            </div>
+
+                            <input type="text" class="multip" id="multip" placeholder="Add user ...">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab">
+                    <div class="name-tab">Creadit card</div>
+                    <div class="wrap-tab">
+                        <div class="heading">Card number</div>
+                        <div class="content">
+
+                            <div class="icon-wrap">
+                                <div class="red-circle"></div>
+                                <div class="orange-circle"></div>
+                            </div>
+                            <input type="text" id="card-input" placeholder="1111 2222 3333 4444" maxlength="19">
+
+                        </div>
+                    </div>
+                </div>
+
+                
+
+            </div>
+            <div class="right">
+
+                <div class="tab">
+                    <div class="name-tab">Link</div>
+                    <div class="wrap-tab">
+                        <div class="heading">Website</div>
+                        <div class="content link-wrap">
+                            <div class="heading-http">https://</div>
+                            <input type="text" id="copylink" placeholder="Add a link">
+                            <button id="copylink-btn" onclick="copyFunc()">
+                                <div class="copy-icon icon"></div>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab">
+                    <div class="name-tab">Currency</div>
+                    <div class="wrap-tab">
+                        <div class="heading">Amount</div>
+                        <div class="content">
+                            <select name="" id="currency">
+                                <option value="us">USD</option>
+                                <option value="vn">VND</option>
+                            </select>
+                            <input type="text" id="currency-input" placeholder="$0.00">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab">
+                    <div class="name-tab">Password</div>
+                    <div class="wrap-tab">
+                        <div class="heading">Password</div>
+                        <div class="content">
+                            <div class="icon pass-icon"></div>
+                            <div class="wrap-pass-box pass-box">
+                                <input type="password" id="password-input" placeholder="enter password...">
+                                <button id="hide">
+                                    <div class="icon icon-hide"></div>
+                                </button>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tab">
+                    <div class="name-tab">Search</div>
+                    <div class="wrap-tab search-box">
+                        <div class="icon search-icon"></div>
+                        <input type="search" placeholder="Search for anything...">
+                    </div>
+                </div>
+
+                <div class="tab">
+                    <div class="name-tab">Text area</div>
+                    <div class="wrap-tab">
+                        <div class="heading">Label</div>
+                        <div class="content">
+                            <textarea name="" id="" placeholder="This is a long story..."></textarea>
+                        </div>
+                    </div>
+                </div>
+            
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const passInput = document.getElementById("password-input");
+        const hideBtn = document.querySelector(".icon-hide");
+        hideBtn.addEventListener("click", function(e) {
+            if (passInput.type === "password") {
+                passInput.type ="text";
+                hideBtn.classList.add("active");
+
+            } else {
+                passInput.type = "password";
+                hideBtn.classList.remove("active");
+            }
+        });
+
+        function copyFunc() {
+            const linkWeb = document.getElementById("copylink").value;
+            navigator.clipboard.writeText(linkWeb)
+            .then(() => {
+                console.log("copied!");
+                alert("Copied!");
+            })
+            .catch( err => {
+                console.log("failed copy: ", err);
+            });
+        }
+
+
+        const multipSelect = document.getElementById("multip");
+        const tagWrap = document.getElementById("tag-wrap");
+
+        multipSelect.addEventListener('keydown', function(e) {
+            if( e.key === 'Enter' && this.value.trim() !== "") {
+                e.preventDefault();
+
+                const value = this.value.trim();
+                const addTag = document.createElement('div');
+                addTag.className = 'tag';
+                 
+                addTag.innerHTML = `
+                <img class = "avt" src="https://ui-avatars.com/api/?name=${value}&background=random" alt="">
+                <span>${value}</span>`;
+                tagWrap.appendChild(addTag);
+                this.value = '';
+            }
+        })
+
+        const cardInput = document.getElementById('card-input');
+        cardInput.addEventListener('input', function(e) {
+            let val = e.target.value.replace(/\D/g, '');
+            let match = val.match(/.{1,4}/g);
+
+            e.target.value = match ? match.join(' ') : val;
+        })
+        
+    </script>
+
+</body>
+</html>
